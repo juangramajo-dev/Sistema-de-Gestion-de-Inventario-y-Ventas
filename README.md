@@ -1,34 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏪 TechStore - Sistema de Gestión de Inventario y Ventas
 
-## Getting Started
+Sistema integral para gestionar inventario, ventas y clientes de una tienda de productos electrónicos. Desarrollado con **Next.js** y **MongoDB**.
 
-First, run the development server:
+## 🛠️ Tecnologías
+
+- **Frontend**: Next.js 15 (App Router), React 19
+- **Backend**: Next.js API Routes
+- **Base de datos**: MongoDB (local) + Mongoose ODM
+- **Gráficos**: Chart.js + react-chartjs-2
+- **Estilos**: CSS puro con variables CSS y glassmorphism
+
+## 📋 Requisitos
+
+- Node.js v18+
+- MongoDB Server (Community Edition)
+- MongoDB Compass (interfaz gráfica)
+
+## 🚀 Instalación y Ejecución
 
 ```bash
+# 1. Instalar dependencias
+npm install
+
+# 2. Verificar que MongoDB esté corriendo
+# La cadena de conexión está en .env.local: mongodb://localhost:27017/tienda_electronica
+
+# 3. Iniciar el servidor de desarrollo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000) en el navegador.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 📊 Poblar la Base de Datos
 
-## Learn More
+Al abrir la aplicación por primera vez, el Dashboard mostrará un botón **"🚀 Cargar Datos de Prueba"** que insertará:
+- 18 productos en 5 categorías
+- 10 clientes
+- 15 pedidos distribuidos en 6 meses
 
-To learn more about Next.js, take a look at the following resources:
+## 📁 Estructura del Proyecto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+tienda-electronica/
+├── docs/                  # Documentación académica
+├── scripts/               # Scripts MongoDB para Compass
+├── informes/              # Scripts de informes para Compass
+├── src/
+│   ├── app/               # Páginas y API Routes
+│   ├── components/        # Componentes React
+│   └── lib/               # Modelos y utilidades
+└── README.md
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📖 Fases del Proyecto
 
-## Deploy on Vercel
+| Fase | Descripción | Archivos |
+|------|-------------|----------|
+| 1 | Diseño Conceptual (E-R) | `docs/01_diseno_conceptual.md` |
+| 2 | Diseño Lógico (NoSQL) | `docs/02_diseno_logico.md` |
+| 3 | Implementación | `scripts/01-07`, API Routes, Frontend |
+| 4 | Consultas e Informes | `scripts/04`, `informes/`, Página Informes |
+| 5 | Mantenimiento | `scripts/07` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🖥️ Scripts MongoDB para Compass
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Los scripts en `scripts/` e `informes/` se pueden ejecutar en MongoDB Compass (pestaña Mongosh):
+
+1. `01_crear_colecciones.js` - Crear colecciones con validación
+2. `02_insertar_datos.js` - Insertar datos de prueba
+3. `03_operaciones_crud.js` - Demostrar operaciones CRUD
+4. `04_consultas_avanzadas.js` - Consultas con agregaciones
+5. `05_indices_optimizacion.js` - Crear índices y analizar rendimiento
+6. `06_gestion_inventario.js` - Gestión automática de stock
+7. `07_mantenimiento_seguridad.js` - Respaldo y verificación
